@@ -117,7 +117,9 @@ function calcularZanja(){
 
     let ch=parseFloat(document.getElementById("z_ch").value);
 
-    let sup=(pe*q)/ch;
+    let ch_m3=ch/1000;
+
+    let sup=(pe*q)/ch_m3;
 
     let largo=sup/(ancho+(hf*2));
 
