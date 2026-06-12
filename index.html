@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SaniCalc Web</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <div id="menu">
+
+        <h1>💧 SaniCalc Web</h1>
+
+        <p>Diseño de Sistemas de Tratamiento de Efluentes</p>
+
+        <p><b>Mg. Jorge Noir</b></p>
+
+        <button onclick="mostrar('caudal')">Caudal</button>
+
+        <button onclick="mostrar('pe')">Población Equivalente</button>
+
+        <button onclick="mostrar('camara')">Cámara Séptica</button>
+
+        <button onclick="mostrar('zanja')">Zanja Filtrante</button>
+
+        <button onclick="mostrar('pozo')">Pozo Absorbente</button>
+
+        <button onclick="mostrar('lecho')">Lecho Filtrante</button>
+
+        <button onclick="mostrar('humedal')">Humedal Artificial</button>
+
+    </div>
+
+    <!-- CAUDAL -->
+
+    <div id="caudal" class="modulo oculto">
+
+        <h2>Caudal</h2>
+
+        <label>Dotación (L/hab·día)</label>
+        <input type="number" id="dotacion">
+
+        <label>PE</label>
+        <input type="number" id="pe_caudal">
+
+        <button onclick="calcularCaudal()">Calcular</button>
+
+        <div id="resultado_caudal"></div>
+
+        <button onclick="volver()">Volver</button>
+
+    </div>
+
+    <!-- PE -->
+
+    <div id="pe" class="modulo oculto">
+
+        <h2>Población Equivalente</h2>
+
+        <label>Caudal Industria (m³/día)</label>
+        <input type="number" id="qind">
+
+        <label>DBO (mg/L)</label>
+        <input type="number" id="dbo">
+
+        <label>Q persona (L/hab·día)</label>
+        <input type="number" id="qp">
+
+        <button onclick="calcularPE()">Calcular</button>
+
+        <div id="resultado_pe"></div>
+
+        <button onclick="volver()">Volver</button>
+
+    </div>
+
+    <!-- CAMARA -->
+
+    <div id="camara" class="modulo oculto">
+
+        <h2>Cámara Séptica</h2>
+
+        <label>PE</label>
+        <input type="number" id="cam_pe">
+
+        <label>Caudal (L/día)</label>
+        <input type="number" id="cam_q">
+
+        <label>Limpiezas/año</label>
+        <input type="number" id="cam_n">
+
+        <label>Periodo digestión</label>
+        <input type="number" id="cam_t">
+
+        <button onclick="calcularCamara()">Calcular</button>
+
+        <div id="resultado_camara"></div>
+
+        <button onclick="volver()">Volver</button>
+
+    </div>
+
+    <!-- ZANJA -->
+
+    <div id="zanja" class="modulo oculto">
+
+    <h2>Zanja Filtrante</h2>
+
+    <label>PE</label>
+    <input type="number" id="z_pe">
+
+    <label>Caudal (m³/día)</label>
+    <input type="number" id="z_q">
+
+    <label>Altura filtrante (m)</label>
+    <input type="number" id="z_hf">
+
+    <label>Ancho (m)</label>
+    <input type="number" id="z_ancho">
+
+    <label>CH (L/m²·día)</label>
+    <input type="number" id="z_ch" value="25">
+
+    <button onclick="calcularZanja()">Calcular</button>
+
+    <div id="resultado_zanja"></div>
+
+    <button onclick="volver()">Volver</button>
+
+</div>
+
+    <!-- POZO -->
+
+    <div id="pozo" class="modulo oculto">
+
+    <h2>Pozo Absorbente</h2>
+
+    <label>PE</label>
+    <input type="number" id="p_pe">
+
+    <label>Dotación (L/hab·día)</label>
+    <input type="number" id="p_dot">
+
+    <label>Diámetro (m)</label>
+    <input type="number" id="p_d">
+
+    <label>Comienzo capa filtrante (m)</label>
+    <input type="number" id="p_inicio">
+
+    <button onclick="calcularPozo()">Calcular</button>
+
+    <div id="resultado_pozo"></div>
+
+    <button onclick="volver()">Volver</button>
+
+</div>
+    <!-- LECHO -->
+
+    <div id="lecho" class="modulo oculto">
+
+    <h2>Lecho Filtrante</h2>
+
+    <p><b>Altura filtrante adoptada: 0,45 m</b></p>
+
+    <label>PE</label>
+    <input type="number" id="l_pe">
+
+    <label>Dotación (L/hab·día)</label>
+    <input type="number" id="l_dot">
+
+    <label>CH (L/m²·día)</label>
+    <input type="number" id="l_ch" value="25">
+
+    <button onclick="calcularLecho()">Calcular</button>
+
+    <div id="resultado_lecho"></div>
+
+    <button onclick="volver()">Volver</button>
+
+</div>
+
+
+    <!-- HUMEDAL -->
+
+    <div id="humedal" class="modulo oculto">
+
+    <h2>🌿 Humedal Artificial</h2>
+
+    <label>Material</label>
+
+    <select id="h_material">
+
+        <option>Arena gruesa</option>
+        <option>Arena gravosa</option>
+        <option>Grava fina</option>
+        <option selected>Grava media</option>
+        <option>Roca gruesa</option>
+
+    </select>
+
+    <label>Caudal Q (m³/día)</label>
+    <input type="number" id="h_q">
+
+    <label>Co (mg/L)</label>
+    <input type="number" id="h_co">
+
+    <label>C (mg/L)</label>
+    <input type="number" id="h_c">
+
+    <label>Temperatura (°C)</label>
+    <input type="number" id="h_temp">
+
+    <label>Profundidad (m)</label>
+    <input type="number" id="h_h">
+
+    <button onclick="calcularHumedal()">Calcular</button>
+
+    <div id="resultado_humedal"></div>
+
+    <button onclick="volver()">Volver</button>
+
+</div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+#resultado_lecho{
+    margin-top:15px;
+    background:#f3e5f5;
+    padding:10px;
+    border-radius:5px;
+    white-space:pre-line;
+}#resultado_pozo{
+    margin-top:15px;
+    background:#fff3e0;
+    padding:10px;
+    border-radius:5px;
+    white-space:pre-line;
+}body{
+    font-family: Arial, sans-serif;
+    background:#e8f5f5;
+    margin:0;#resultado_humedal{
+    margin-top:15px;
+    background:#e0f2f1;
+    padding:10px;
+    border-radius:5px;
+    white-space:pre-line;
+}
+
+select{
+    width:100%;
+    padding:8px;
+    margin-bottom:10px;
+}
+    padding:20px;
+}
+
+.contenedor{
+    max-width:900px;
+    margin:auto;
+}
+
+#menu{
+    text-align:center;
+}
+
+h1{
+    color:#00695c;
+}
+
+.modulo{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.15);
+}
+
+.oculto{
+    display:none;
+}
+
+label{
+    display:block;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+input{
+    width:100%;
+    padding:8px;
+    margin-top:5px;
+    margin-bottom:10px;
+    box-sizing:border-box;
+}
+
+button{
+#resultado_zanja{
+    margin-top:15px;
+    background:#f1f8e9;
+    padding:10px;
+    border-radius:5px;
+    white-space:pre-line;
+}    background:#00897b;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    margin:5px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#00695c;
+}
+
+#resultado_caudal,
+#resultado_pe,
+#resultado_camara{
+    margin-top:15px;
+    background:#f1f8e9;
+    padding:10px;
+    border-radius:5px;
+    white-space:pre-line;
+}
